@@ -1,61 +1,41 @@
 #include <iostream>
 using namespace std;
 
-class EmployeeSalary
-{
+class EmployeeSalary {
 private:
     double salary;
 
 public:
-    EmployeeSalary()
-    {
-        salary = 0;
+    EmployeeSalary() : salary(0) {}
+    EmployeeSalary(double salary) : salary(salary) {}
+
+    EmployeeSalary operator+(const EmployeeSalary& other) const {
+        return EmployeeSalary(salary + other.salary);
     }
 
-    EmployeeSalary(double amount)
-    {
-        salary = amount;
+    bool operator>(const EmployeeSalary& other) const {
+        return salary > other.salary;
     }
 
-    EmployeeSalary operator+(EmployeeSalary second_employee)
-    {
-        EmployeeSalary total_salary;
-        total_salary.salary = salary + second_employee.salary;
-        return total_salary;
-    }
-
-    bool operator>(EmployeeSalary second_employee)
-    {
-        return salary > second_employee.salary;
-    }
-
-    void displayTotal()
-    {
-        cout << "Total salary: " << salary << endl;
+    double getSalary() const {
+        return salary;
     }
 };
 
-int main()
-{
+int main() {
     double salary1, salary2;
     cin >> salary1 >> salary2;
 
-    EmployeeSalary employee1(salary1);
-    EmployeeSalary employee2(salary2);
+    EmployeeSalary employee1(salary1), employee2(salary2);
     EmployeeSalary total = employee1 + employee2;
 
-    total.displayTotal();
+    cout << "Total salary: " << total.getSalary() << endl;
 
-    if (employee1 > employee2)
-    {
+    if (employee1 > employee2) {
         cout << "First employee has higher salary." << endl;
-    }
-    else if (employee2 > employee1)
-    {
+    } else if (employee2 > employee1) {
         cout << "Second employee has higher salary." << endl;
-    }
-    else
-    {
+    } else {
         cout << "Both employees have the same salary." << endl;
     }
 

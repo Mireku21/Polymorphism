@@ -1,42 +1,35 @@
 #include <iostream>
 using namespace std;
 
-class Vehicle
-{
+class Vehicle {
 public:
-    void showType()
-    {
+    void showType() {
         cout << "Vehicle is used for transportation." << endl;
     }
 };
 
-class Car : public Vehicle
-{
+class Car : public Vehicle {
 public:
-    void showType()
-    {
+    void showType() {
         cout << "Car is a four-wheeler vehicle." << endl;
     }
 };
 
-class Bike : public Vehicle
-{
+class Bike : public Vehicle {
 public:
-    void showType()
-    {
+    void showType() {
         cout << "Bike is a two-wheeler vehicle." << endl;
     }
 };
 
-int main()
-{
+int main() {
     Car car;
     Bike bike;
+    Vehicle* vehicle_pointer;
 
     car.showType();
     bike.showType();
 
-    Vehicle* vehicle_pointer;
     vehicle_pointer = &car;
     vehicle_pointer->showType();
 
